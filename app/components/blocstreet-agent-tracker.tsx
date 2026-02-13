@@ -514,7 +514,7 @@ const BlocstreetTracker = () => {
     const commissionEarnedThisMonth = thisMonthTransactions.reduce((sum, t) => sum + (t.amount * commissionRate), 0);
     
     const thisMonthPayments = commissionPayments.filter(p => 
-      p.agentId === agentId && new Date(p.month) >= currentMonth.toISOString()
+      p.agentId === agentId && new Date(p.month) >= currentMonth
     );
     const commissionPaidOut = thisMonthPayments.reduce((sum, p) => sum + p.amount, 0);
     const commissionBalanceOwed = commissionEarnedThisMonth - commissionPaidOut;
